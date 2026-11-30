@@ -13,7 +13,9 @@ Proyecto académico independiente de aprendizaje de sistemas informáticos. No e
 - Formulario con validación, autoguardado, restauración, envío POST a Formspree y confirmación tras respuesta exitosa.
 
 ## Arquitectura
-- `index.html`: HTML5 semántico, estilos base y formulario.
+- `index.html`: HTML5 semántico y estructura de los componentes.
+- `assets/base.css`: estilos base y tokens.
+- `assets/core.js`: navegación y formulario.
 - `assets/enhancements.css`: extensión de tokens, accesibilidad y responsive.
 - `assets/learning.js`: lógica educativa ES6+ encapsulada en IIFE.
 
