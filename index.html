@@ -103,17 +103,17 @@
     <section class="ta-section ta-form-section" id="contacto" aria-labelledby="form-titulo">
       <div class="ta-container ta-form-layout"><div><h2 class="ta-heading" id="form-titulo">Conoce el proyecto</h2>
         <p class="ta-lead">Formulario de interés para demostración de persistencia. Los datos se conservan en este navegador hasta que se envían correctamente o se eliminan.</p>
-        <p>Las solicitudes se envían mediante Formspree. Recibirás una confirmación cuando el servicio acepte el envío.</p>
+        <p>Las solicitudes se envían mediante Formspree. Si se confirma el envío, verás un mensaje de éxito. Puedes eliminar tu borrador local en cualquier momento.</p>
         <button class="ta-button ta-button-secondary" id="ta-clear" type="button">Borrar mis datos guardados</button></div>
-        <div><form id="ta-form" class="ta-form" novalidate>
+        <div><form id="ta-form" class="ta-form" action="https://formspree.io/f/mbggpbjg" method="post">
           <div class="ta-field"><label for="ta-nombre">Nombre</label><input id="ta-nombre" name="nombre" autocomplete="name" maxlength="80" required></div>
           <div class="ta-field"><label for="ta-email">Correo electrónico</label><input id="ta-email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
-          <div class="ta-field"><label for="ta-interes">Tema de interés</label><select id="ta-interes" name="interes" required><option value="">Selecciona un tema</option><option value="Programación">Programación</option><option value="Redes">Redes y seguridad</option><option value="Aplicaciones">Aplicaciones</option></select></div>
+          <div class="ta-field"><label for="ta-interes">Tema de interés</label><select id="ta-interes" name="interes" required><option value="">Selecciona un tema</option><option value="Programación">Programación</option><option value="Redes">Redes y seguridad</option><option value="Aplicaciones">Aplicaciones</option><option value="Datos">Bases de datos</option><option value="Desarrollo web">Desarrollo web</option></select></div>
           <div class="ta-field"><label for="ta-mensaje">¿Qué quisieras aprender?</label><input id="ta-mensaje" name="mensaje" maxlength="180" required></div>
-          <div class="ta-field"><label><input id="ta-consent" name="consentimiento" type="checkbox" required> Autorizo el envío de los datos proporcionados para esta demostración académica.</label></div>
+          <div class="ta-field"><label><input id="ta-consent" name="consentimiento" value="si" type="checkbox" required> Autorizo el envío de los datos proporcionados para esta demostración académica.</label></div>
           <button class="ta-button" type="submit" id="ta-send">Enviar solicitud</button><p class="ta-legal">No ingreses contraseñas, documentos de identidad ni información sensible. localStorage es accesible desde este navegador.</p>
           <p class="ta-status" role="status" id="ta-status" hidden></p>
-        </form><div class="ta-card" id="ta-thanks" hidden role="status"></div></div>
+        </form><div class="ta-card" id="ta-thanks" hidden><h3 id="ta-thanks-title" tabindex="-1">Solicitud recibida</h3><p id="ta-thanks-message" role="status"></p><button class="ta-button" id="ta-new-request" type="button">Enviar otra solicitud</button></div></div>
       </div>
     </section>
   </main>
