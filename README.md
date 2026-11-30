@@ -1,44 +1,44 @@
 # TechAtlas UPTC
 
-**Landing educativa académica** 
-**Universidad:** Universidad Pedagógica y Tecnológica de Colombia (UPTC)
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-TechAtlas-245a83)](https://tchnik.github.io/techatlas-uptc/)
 
-**Sitio publicado:** https://tchnik.github.io/techatlas-uptc/
+**Autor:** Jhonatan Giraldo · Universidad Pedagógica y Tecnológica de Colombia.
 
-## Descripción
-
-TechAtlas UPTC es una landing page académica que presenta una propuesta para consultar y aprender conceptos de sistemas informáticos. Es un prototipo independiente; no es un sitio oficial de la universidad ni una versión web de la aplicación Android.
+Proyecto académico independiente de aprendizaje de sistemas informáticos. No es un sitio oficial de la UPTC.
 
 ## Funcionalidades
+- Biblioteca de 12 conceptos con búsqueda, categorías y favoritos.
+- Seguimiento del avance y cuestionario de cinco preguntas con retroalimentación.
+- Modo claro/oscuro persistente, pestañas accesibles, FAQ y progreso de lectura.
+- Formulario con validación, autoguardado, restauración, envío POST a Formspree y confirmación tras respuesta exitosa.
 
-- Navegación por secciones y diseño adaptable.
-- Pestañas interactivas sobre programación, redes y aplicaciones.
-- Preguntas frecuentes desplegables e indicador de progreso de lectura.
-- Formulario con validación, borradores guardados en el navegador y opción para borrar los datos.
+## Arquitectura
+- `index.html`: HTML5 semántico, estilos base y formulario.
+- `assets/enhancements.css`: extensión de tokens, accesibilidad y responsive.
+- `assets/learning.js`: lógica educativa ES6+ encapsulada en IIFE.
 
-Los escenarios incluidos son ilustrativos y no corresponden a testimonios reales.
+No requiere frameworks ni dependencias de ejecución. La integración externa requiere conectividad y una cuenta Formspree activa.
 
-## Tecnologías
+## Ejecución
+Clonar el repositorio y ejecutar `python -m http.server 8000` desde su raíz. Abrir http://localhost:8000. GitHub Pages publica desde main, carpeta raíz.
 
-- HTML5, CSS3 y JavaScript ES6+ sin bibliotecas externas.
-- localStorage para conservar temporalmente el borrador del formulario.
-- Integración opcional con Formspree.
+## Persistencia
+- `ta_learning_theme`: tema visual.
+- `ta_learning_saved`: identificadores de favoritos.
+- `ta_learning_studied`: identificadores estudiados.
+- `ta_learning_best`: mejor puntuación.
+- `ta_u3_*`: borrador de contacto y estado de conversión.
 
-## Estructura
+El formulario permite borrar sus datos y el panel educativo permite restablecer el avance. No introducir secretos ni datos sensibles. El endpoint existente se conserva; verificar recepción real con autorización antes de la entrega.
 
-- index.html
-- README.md
-- .gitignore
-- .nojekyll
+## Proceso y verificación
+1. Definir público y propuesta educativa.
+2. Diseñar estructura semántica y tokens.
+3. Integrar componentes interactivos y persistencia.
+4. Auditar validación, accesibilidad y fallos de red.
+5. Verificar y publicar.
 
-## Ejecución local
+Pruebas pendientes de ejecución en navegador: resoluciones 375, 768 y 1280 px; consola; búsqueda y filtros; persistencia tras recarga; cuestionario; envío exitoso y fallido; Lighthouse Performance >= 70. Registrar capturas reales, no simuladas. Los escenarios de uso son ilustrativos, no testimonios reales.
 
-Clona o descarga el repositorio y abre index.html en un navegador moderno.
-
-## GitHub Pages
-
-El sitio se publica desde la rama main, carpeta raíz (/). Puedes abrirlo aquí: [TechAtlas UPTC](https://tchnik.github.io/techatlas-uptc/).
-
-## Formulario
-
-En index.html, la constante FORM_ENDPOINT está vacía. El formulario valida y conserva los borradores en este navegador, pero no envía mensajes a un servidor hasta configurar una URL real de Formspree. No incluyas información sensible en los campos de demostración.
+## Créditos
+Jhonatan Giraldo. Desarrollo académico asistido por IA; verificar y documentar por separado las sesiones reales de Google AI Studio requeridas por la asignatura.
