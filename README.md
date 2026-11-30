@@ -31,7 +31,7 @@ Clonar el repositorio y ejecutar `python -m http.server 8000` desde su raíz. Ab
 - `ta_learning_best`: mejor puntuación.
 - `ta_u3_*`: borrador de contacto y estado de conversión.
 
-El formulario permite borrar sus datos y el panel educativo permite restablecer el avance. No introducir secretos ni datos sensibles. El endpoint existente se conserva; verificar recepción real con autorización antes de la entrega.
+El formulario permite borrar sus datos y el panel educativo permite restablecer el avance. No introducir secretos ni datos sensibles. El formulario utiliza `https://formspree.io/f/mbggpbjg` como action HTML y destino AJAX. Se requiere consentimiento nuevo en cada envío; tras éxito se elimina el borrador y se conserva únicamente el indicador de conversión. Se puede iniciar otra solicitud. La recepción real debe comprobarse en Formspree.
 
 ## Proceso y verificación
 1. Definir público y propuesta educativa.
@@ -40,7 +40,14 @@ El formulario permite borrar sus datos y el panel educativo permite restablecer 
 4. Auditar validación, accesibilidad y fallos de red.
 5. Verificar y publicar.
 
+Auditorías del 30/11/2026, previas al último ajuste de Formspree: Lighthouse 100 en rendimiento, accesibilidad, buenas prácticas y SEO en móvil y escritorio; consola sin errores observados. Repetir tras el nuevo despliegue.
+
 Pruebas pendientes de ejecución en navegador: resoluciones 375, 768 y 1280 px; consola; búsqueda y filtros; persistencia tras recarga; cuestionario; envío exitoso y fallido; Lighthouse Performance >= 70. Registrar capturas reales, no simuladas. Los escenarios de uso son ilustrativos, no testimonios reales.
 
 ## Créditos
 Jhonatan Giraldo. Desarrollo académico asistido por IA; verificar y documentar por separado las sesiones reales de Google AI Studio requeridas por la asignatura.
+
+## Personalización y gestión
+Editar los tokens de `assets/base.css`, las extensiones de `assets/enhancements.css` y los conceptos de `assets/learning.js`. El endpoint se modifica en el atributo action de `index.html`.
+
+[Incidencias y tareas del proyecto](https://github.com/tchnik/techatlas-uptc/issues).
