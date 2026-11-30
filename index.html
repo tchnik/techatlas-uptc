@@ -159,8 +159,8 @@
     <section class="ta-section ta-feature ta-faq" id="preguntas" aria-labelledby="faq-titulo">
       <div class="ta-container"><h2 class="ta-heading" id="faq-titulo">Preguntas frecuentes</h2>
         <details><summary>¿Esta landing corresponde a una versión publicada de la APK?</summary><p>No. Es un prototipo web académico independiente que utiliza el nombre TechAtlas UPTC como concepto de presentación.</p></details>
-        <details><summary>¿Se puede consultar desde un celular?</summary><p>La estructura HTML y CSS fue desarrollada con un diseño adaptable. La prueba visual final debe realizarse en dispositivos y resoluciones solicitadas.</p></details>
-        <details><summary>¿Qué ocurre con los datos del formulario?</summary><p>Se conservan temporalmente en el navegador hasta el envío; un servicio externo requiere configurar un endpoint propio y obtener consentimiento.</p></details>
+        <details><summary>¿Se puede consultar desde un celular?</summary><p>Sí. El diseño se adapta a celulares, tabletas y equipos de escritorio.</p></details>
+        <details><summary>¿Qué ocurre con los datos del formulario?</summary><p>Se conservan temporalmente en el navegador hasta el envío confirmado o hasta que los elimines. El envío utiliza Formspree y requiere tu consentimiento.</p></details>
       </div>
     </section>
     <section class="ta-section ta-form-section" id="contacto" aria-labelledby="form-titulo">
@@ -173,7 +173,7 @@
           <div class="ta-field"><label for="ta-email">Correo electrónico</label><input id="ta-email" name="email" type="email" autocomplete="email" maxlength="120" required></div>
           <div class="ta-field"><label for="ta-interes">Tema de interés</label><select id="ta-interes" name="interes" required><option value="">Selecciona un tema</option><option value="Programación">Programación</option><option value="Redes">Redes y seguridad</option><option value="Aplicaciones">Aplicaciones</option></select></div>
           <div class="ta-field"><label for="ta-mensaje">¿Qué quisieras aprender?</label><input id="ta-mensaje" name="mensaje" maxlength="180" required></div>
-          <div class="ta-field"><label><input id="ta-consent" type="checkbox" required> Autorizo el envío de los datos proporcionados para esta demostración académica.</label></div>
+          <div class="ta-field"><label><input id="ta-consent" name="consentimiento" type="checkbox" required> Autorizo el envío de los datos proporcionados para esta demostración académica.</label></div>
           <button class="ta-button" type="submit" id="ta-send">Enviar solicitud</button><p class="ta-legal">No ingreses contraseñas, documentos de identidad ni información sensible. localStorage es accesible desde este navegador.</p>
           <p class="ta-status" role="status" id="ta-status" hidden></p>
         </form><div class="ta-card" id="ta-thanks" hidden role="status"></div></div>
@@ -201,31 +201,38 @@
       const send=document.getElementById('ta-send');
       const consentimiento=document.getElementById('ta-consent');
       const safeGet=(key)=>{try{return localStorage.getItem(PREFIX+key)}catch{return null}};
-      const safeSet=(key,value)=>{try{localStorage.setItem(PREFIX+key,value)}catch{/* storage may be disabled */}};
-      const safeRemove=(key)=>{try{localStorage.removeItem(PREFIX+key)}catch{/* storage may be disabled */}};
+      let storageAvailable=true;
+      const safeSet=(key,value)=>{try{localStorage.setItem(PREFIX+key,value)}catch{storageAvailable=false}};
+      const safeRemove=(key)=>{try{localStorage.removeItem(PREFIX+key)}catch{storageAvailable=false}};
       const notice=(message,ok=false)=>{status.hidden=false;status.textContent=message;status.style.background=ok?'#e6f4e8':'#fff0d5';status.style.color=ok?'#19603b':'#5d3e08'};
-      const showThanks=()=>{const name=safeGet('converted_name')||'estudiante';thanks.hidden=false;thanks.textContent=`Gracias, ${name}. Tu solicitud se registró correctamente.`;form.hidden=true};
+      const showThanks=(name=safeGet('converted_name')||'estudiante')=>{thanks.hidden=false;thanks.textContent=`Gracias, ${name}. Tu solicitud se registró correctamente.`;form.hidden=true};
       if(safeGet('converted')==='yes'){showThanks()}
-      else {
+      {
         keys.forEach(k=>{const field=form.elements.namedItem(k);if(field){field.value=safeGet(k)||'';field.addEventListener('input',()=>safeSet(k,field.value));field.addEventListener('change',()=>safeSet(k,field.value))}});
         consentimiento.checked=safeGet('consentimiento')==='yes';
         consentimiento.addEventListener('change',()=>safeSet('consentimiento',consentimiento.checked?'yes':'no'));
       }
-      document.getElementById('ta-clear').addEventListener('click',()=>{[...keys,'consentimiento','converted','converted_name'].forEach(safeRemove);form.reset();form.hidden=false;thanks.hidden=true;status.hidden=true;notice('Datos guardados eliminados de este navegador.',true)});
+      const clear=document.getElementById('ta-clear');
+      clear.addEventListener('click',()=>{if(send.disabled)return;[...keys,'consentimiento','converted','converted_name'].forEach(safeRemove);form.reset();form.hidden=false;thanks.hidden=true;status.hidden=true;notice(storageAvailable?'Datos guardados eliminados de este navegador.':'No se pudo acceder al almacenamiento del navegador.',storageAvailable)});
       form.addEventListener('submit',async(e)=>{
         e.preventDefault();
+        if(send.disabled)return;
+        keys.forEach(k=>{const field=form.elements.namedItem(k);field.value=field.value.trim()});
         if(!form.reportValidity()){notice('Completa correctamente todos los campos y autoriza el envío.');return}
         if(!FORM_ENDPOINT.startsWith('https://formspree.io/f/')){notice('Envío no disponible: configura un endpoint válido de Formspree en el código.');return}
-        send.disabled=true;send.textContent='Enviando...';status.hidden=true;
+        if(!navigator.onLine){notice('Sin conexión. Reintenta cuando recuperes acceso a Internet.');return}
+        send.disabled=true;clear.disabled=true;send.textContent='Enviando...';status.hidden=true;
+        const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
         try{
           const payload=Object.fromEntries(keys.map(k=>[k,form.elements.namedItem(k).value.trim()]));
-          const resp=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
+          payload.consentimiento=true;
+          const resp=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
           if(!resp.ok)throw new Error('HTTP '+resp.status);
           [...keys,'consentimiento'].forEach(safeRemove);
           safeSet('converted','yes');safeSet('converted_name',payload.nombre);
-          showThanks();
-        }catch(error){notice('No se pudo confirmar el envío. Se conservaron tus datos para reintentar.')}
-        finally{send.disabled=false;send.textContent='Enviar solicitud'}
+          form.reset();showThanks(payload.nombre);
+        }catch(error){notice(storageAvailable?'No se pudo confirmar el envío. Revisa la conexión antes de reintentar; el borrador se conserva.':'No se pudo confirmar el envío. El borrador permanece en el formulario.')}
+        finally{clearTimeout(timeout);send.disabled=false;clear.disabled=false;send.textContent='Enviar solicitud'}
       });
     })();
   </script>
