@@ -1,0 +1,37 @@
+/* Extensión visual del sistema de diseño TechAtlas. */
+:root{--ta-feature-bg:#ecf3fa;--ta-field-bg:#fff;--ta-nav-bg:#fffffff5;--ta-focus:#a47605}
+[data-theme=dark]{color-scheme:dark;--ta-primary:#b9d9ff;--ta-secondary:#83b2e1;--ta-bg:#101b29;--ta-surface:#1b2b3d;--ta-text:#e6eef8;--ta-muted:#b6c5d5;--ta-border:#40556c;--ta-feature-bg:#142335;--ta-field-bg:#182638;--ta-nav-bg:#101b29f5;--ta-focus:#ffda7a}
+[hidden]{display:none!important}
+section[id],main[id]{scroll-margin-top:155px}
+.ta-skip{position:absolute;left:12px;top:-100px;z-index:30;background:var(--ta-surface);padding:12px;color:var(--ta-primary)}
+.ta-skip:focus{top:12px}
+.ta-nav{background:var(--ta-nav-bg)}
+.ta-nav-inner{flex-wrap:wrap;padding-block:12px}
+.ta-links{align-items:center;gap:14px}
+.ta-theme,.ta-options button{border:1px solid var(--ta-border);border-radius:10px;background:var(--ta-surface);color:var(--ta-text);padding:9px 12px;cursor:pointer;font:inherit}
+.ta-feature,.ta-form-section{background:var(--ta-feature-bg)}
+.ta-tabs button,.ta-tab-panel,.ta-field input,.ta-field select{background:var(--ta-field-bg);color:var(--ta-text)}
+.ta-tabs button[aria-selected=true]{background:#245a83;color:#fff}
+.ta-field input[type=checkbox],.ta-check input{width:auto;accent-color:#245a83}
+.ta-library-tools{display:grid;grid-template-columns:2fr 1fr auto;gap:var(--ta-space);align-items:center;margin-bottom:var(--ta-space)}
+.ta-library-tools .ta-field{margin:0;min-width:0}
+.ta-check{display:flex;align-items:center;gap:8px}
+.ta-library-card{display:flex;flex-direction:column;min-width:0}
+.ta-library-card p{overflow-wrap:anywhere}
+.ta-library-card .ta-actions{margin-top:auto;padding-top:var(--ta-space);gap:8px}
+.ta-library-card .ta-button{font-size:.86rem;padding:9px 12px}
+.ta-library-card button[aria-pressed=true]{border-color:var(--ta-focus);background:var(--ta-accent);color:#1a2840}
+.ta-practice-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:var(--ta-space)}
+.ta-options{display:grid;gap:9px;margin:var(--ta-space) 0}
+.ta-options button{text-align:left}
+.ta-options button[data-result=correct]{border:2px solid #258347;background:#e4f7e9;color:#174c2b}
+.ta-options button[data-result=incorrect]{border:2px solid #ba4949;background:#fff0ed;color:#7b2929}
+.ta-options button:disabled{cursor:default}
+.ta-button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.ta-practice-grid progress{display:block;width:100%;margin:12px 0;accent-color:#d39e13}
+.ta-best{font-size:1.3rem;font-weight:750;color:var(--ta-primary)}
+.ta-footer a{text-decoration:underline}
+:focus-visible{outline:3px solid var(--ta-focus);outline-offset:3px}
+@media(max-width:800px){.ta-library-tools,.ta-practice-grid{grid-template-columns:1fr}.ta-nav-inner{gap:8px}.ta-hero-grid{gap:24px}}
+@media(max-width:520px){.ta-links{gap:8px 13px}.ta-theme{padding:5px 8px}.ta-form,.ta-card{padding:18px}.ta-hero h1{font-size:2.3rem}.ta-button{max-width:100%;white-space:normal}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
