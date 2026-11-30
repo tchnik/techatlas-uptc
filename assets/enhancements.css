@@ -35,3 +35,7 @@ section[id],main[id]{scroll-margin-top:155px}
 @media(max-width:800px){.ta-library-tools,.ta-practice-grid{grid-template-columns:1fr}.ta-nav-inner{gap:8px}.ta-hero-grid{gap:24px}}
 @media(max-width:520px){.ta-links{gap:8px 13px}.ta-theme{padding:5px 8px}.ta-form,.ta-card{padding:18px}.ta-hero h1{font-size:2.3rem}.ta-button{max-width:100%;white-space:normal}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Contraste WCAG AA de etiquetas pequeñas en ambos temas. */
+.ta-number,.ta-brand span{color:#805a08}
+[data-theme=dark] .ta-number,[data-theme=dark] .ta-brand span{color:#ffda7a}
