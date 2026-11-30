@@ -6,71 +6,7 @@
   <meta name="description" content="TechAtlas UPTC: prototipo de landing educativa para explorar contenidos de sistemas informáticos.">
   <meta name="theme-color" content="#123b67">
   <title>TechAtlas UPTC | Explora, aprende, construye</title>
-  <style>
-    :root {
-      --ta-primary:#123b67; --ta-secondary:#245a83; --ta-accent:#eab739;
-      --ta-bg:#f5f8fc; --ta-surface:#ffffff; --ta-text:#203249;
-      --ta-muted:#5d6b7a; --ta-border:#d6e0eb; --ta-radius:18px;
-      --ta-space:16px; --ta-motion:180ms; --ta-font:system-ui,-apple-system,Segoe UI,sans-serif;
-    }
-    *,*::before,*::after{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;font-family:var(--ta-font);background:var(--ta-bg);color:var(--ta-text);line-height:1.6}
-    a{color:inherit} a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ta-accent);outline-offset:3px}
-    button,input,select{font:inherit}
-    .ta-container{width:min(1100px,calc(100% - 36px));margin-inline:auto}
-    .ta-progress{position:fixed;inset:0 auto auto 0;z-index:10;height:4px;width:0;background:var(--ta-accent);box-shadow:0 1px 4px var(--ta-secondary);transition:width var(--ta-motion) linear}
-    .ta-nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--ta-border)}
-    .ta-nav-inner{display:flex;align-items:center;justify-content:space-between;gap:var(--ta-space);min-height:72px}
-    .ta-brand{font-weight:850;letter-spacing:-.03em;color:var(--ta-primary);font-size:1.18rem;text-decoration:none}
-    .ta-brand span{color:#a47605}
-    .ta-links{display:flex;gap:22px;flex-wrap:wrap}
-    .ta-links a{text-decoration:none;font-weight:650;font-size:.91rem}
-    .ta-links a:hover{text-decoration:underline}
-    .ta-button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;border:0;background:var(--ta-accent);color:#1a2840;padding:12px 20px;border-radius:12px;font-weight:800;cursor:pointer;transition:transform var(--ta-motion)}
-    .ta-button:hover{transform:translateY(-2px)}
-    .ta-button-secondary{background:transparent;color:var(--ta-primary);border:1px solid var(--ta-border)}
-    .ta-hero{padding:85px 0 68px;background:radial-gradient(circle at 82% 18%,#2f648c,transparent 40%),linear-gradient(126deg,#0f315a,#174976);color:white}
-    .ta-hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:50px;align-items:center}
-    .ta-eyebrow{color:#ffda7a;letter-spacing:.11em;text-transform:uppercase;font-size:.82rem;font-weight:800}
-    .ta-hero h1{font-size:clamp(2.35rem,5.3vw,4.45rem);line-height:1.08;letter-spacing:-.045em;margin:16px 0}
-    .ta-hero p{max-width:580px;color:#e4edf7;font-size:1.08rem}
-    .ta-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-    .ta-hero-visual{min-height:290px;background:linear-gradient(145deg,#255a89,#123050);border:1px solid #7297b8;border-radius:26px;padding:27px;box-shadow:0 24px 60px #031d35aa}
-    .ta-device-top{display:flex;gap:7px}.ta-device-top i{display:block;width:12px;height:12px;border-radius:50%;background:#e8bb52}
-    .ta-device-title{font-size:1.5rem;font-weight:780;margin:40px 0 18px}
-    .ta-device-card{background:#fff2;border:1px solid #fff3;border-radius:14px;margin:10px 0;padding:15px;color:#eef7ff}
-    .ta-section{padding:68px 0}
-    .ta-heading{font-size:clamp(1.7rem,3.5vw,2.5rem);letter-spacing:-.025em;line-height:1.2;margin:0 0 12px;color:var(--ta-primary)}
-    .ta-lead{color:var(--ta-muted);max-width:700px;margin:0 0 29px}
-    .ta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-    .ta-card{background:var(--ta-surface);border:1px solid var(--ta-border);padding:25px;border-radius:var(--ta-radius);box-shadow:0 6px 20px #123b670a}
-    .ta-card h3{margin:9px 0 8px;color:var(--ta-primary);font-size:1.18rem}
-    .ta-number{display:inline-block;color:#9e730f;font-size:.9rem;font-weight:800}
-    .ta-muted{color:var(--ta-muted)}
-    .ta-feature{background:#ecf3fa}
-    .ta-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 22px}
-    .ta-tabs button{background:white;border:1px solid var(--ta-border);padding:10px 19px;border-radius:var(--ta-radius);cursor:pointer;color:var(--ta-primary)}
-    .ta-tabs button[aria-selected="true"]{background:var(--ta-primary);color:white}
-    .ta-tab-panel{padding:28px;border-radius:var(--ta-radius);background:#fff;border:1px solid var(--ta-border)}
-    .ta-faq details{margin:10px 0;background:var(--ta-surface);border:1px solid var(--ta-border);border-radius:var(--ta-radius);padding:18px}
-    .ta-faq summary{cursor:pointer;font-weight:760;color:var(--ta-primary)}
-    .ta-faq p{margin-bottom:0;color:var(--ta-muted)}
-    .ta-form-section{background:#e9f1f9}
-    .ta-form-layout{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:start}
-    .ta-form{background:var(--ta-surface);border:1px solid var(--ta-border);border-radius:var(--ta-radius);padding:25px;box-shadow:0 15px 38px #173b6412}
-    .ta-field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-    .ta-field label{font-weight:680;font-size:.92rem}
-    .ta-field input,.ta-field select{width:100%;border:1px solid #a8b7c8;border-radius:9px;padding:12px;background:#fff;color:var(--ta-text)}
-    .ta-legal{font-size:.8rem;color:var(--ta-muted)}
-    .ta-status{font-size:.9rem;padding:12px;border-radius:10px;margin-top:15px;background:#eaf5eb;color:#1b5c36}
-    .ta-status[hidden],.ta-form[hidden]{display:none}
-    .ta-footer{background:#102d4d;color:#e8f2fc;padding:35px 0}
-    .ta-footer small{color:#bfd0e0}
-    @media(max-width:800px){.ta-grid{grid-template-columns:1fr 1fr}.ta-hero-grid,.ta-form-layout{grid-template-columns:1fr}.ta-hero{padding:60px 0}.ta-links{gap:12px}.ta-hero-visual{min-height:220px}}
-    @media(max-width:520px){.ta-grid{grid-template-columns:1fr}.ta-nav-inner{display:block;padding:14px 0}.ta-links{margin-top:8px}.ta-section{padding:48px 0}.ta-hero-visual{display:none}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ta-button{transition:none}}
-  </style>
+  <link rel="stylesheet" href="assets/base.css">
   <link rel="stylesheet" href="assets/enhancements.css">
 </head>
 <body>
@@ -181,61 +117,7 @@
     </section>
   </main>
   <footer class="ta-footer"><div class="ta-container"><strong>TechAtlas UPTC · Prototipo académico</strong><p>JHONATAN GIRALDO</p><small>Universidad Pedagógica y Tecnológica de Colombia | Landing page de práctica, no sitio oficial institucional.</small><p><a href="https://github.com/tchnik/techatlas-uptc">Código fuente y contacto mediante GitHub</a> · <a href="#inicio">Volver al inicio</a></p></div></footer>
-  <script>
-    'use strict';
-    // Snippet 1: barra de progreso; encapsulación IIFE, sin variables globales.
-    (()=>{const bar=document.querySelector('.ta-progress');if(!bar)return;const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;bar.style.width=(max>0?Math.min(100,scrollY/max*100):0)+'%'};window.addEventListener('scroll',update,{passive:true});update()})();
-    // Snippet 2: pestañas con selección accesible.
-    (()=>{const tabs=[...document.querySelectorAll('.ta-tabs [role="tab"]')];if(!tabs.length)return;const select=(id)=>{tabs.forEach(t=>{const active=t.dataset.tab===id;t.setAttribute('aria-selected',String(active));t.tabIndex=active?0:-1;document.getElementById('ta-panel-'+t.dataset.tab).hidden=!active})};tabs.forEach(t=>{t.addEventListener('click',()=>select(t.dataset.tab));t.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;e.preventDefault();const next=(tabs.indexOf(t)+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length;select(tabs[next].dataset.tab);tabs[next].focus()})})})();
-    // Snippet 3: FAQ accesible y exclusiva (solo una pregunta abierta), IIFE.
-    (()=>{const list=[...document.querySelectorAll('.ta-faq details')];list.forEach(item=>item.addEventListener('toggle',()=>{if(item.open)list.forEach(other=>{if(other!==item)other.open=false})}))})();
-    // Snippet 4: conversión con validación, persistencia y envío POST externo.
-    (()=>{
-      // Configurar la URL auténtica de Formspree. No publicar una credencial o token secreto.
-      const FORM_ENDPOINT='https://formspree.io/f/mbggpbjg';
-      const PREFIX='ta_u3_';
-      const keys=['nombre','email','interes','mensaje'];
-      const form=document.getElementById('ta-form');
-      const thanks=document.getElementById('ta-thanks');
-      const status=document.getElementById('ta-status');
-      const send=document.getElementById('ta-send');
-      const consentimiento=document.getElementById('ta-consent');
-      const safeGet=(key)=>{try{return localStorage.getItem(PREFIX+key)}catch{return null}};
-      let storageAvailable=true;
-      const safeSet=(key,value)=>{try{localStorage.setItem(PREFIX+key,value)}catch{storageAvailable=false}};
-      const safeRemove=(key)=>{try{localStorage.removeItem(PREFIX+key)}catch{storageAvailable=false}};
-      const notice=(message,ok=false)=>{status.hidden=false;status.textContent=message;status.style.background=ok?'#e6f4e8':'#fff0d5';status.style.color=ok?'#19603b':'#5d3e08'};
-      const showThanks=(name=safeGet('converted_name')||'estudiante')=>{thanks.hidden=false;thanks.textContent=`Gracias, ${name}. Tu solicitud se registró correctamente.`;form.hidden=true};
-      if(safeGet('converted')==='yes'){showThanks()}
-      {
-        keys.forEach(k=>{const field=form.elements.namedItem(k);if(field){field.value=safeGet(k)||'';field.addEventListener('input',()=>safeSet(k,field.value));field.addEventListener('change',()=>safeSet(k,field.value))}});
-        consentimiento.checked=safeGet('consentimiento')==='yes';
-        consentimiento.addEventListener('change',()=>safeSet('consentimiento',consentimiento.checked?'yes':'no'));
-      }
-      const clear=document.getElementById('ta-clear');
-      clear.addEventListener('click',()=>{if(send.disabled)return;[...keys,'consentimiento','converted','converted_name'].forEach(safeRemove);form.reset();form.hidden=false;thanks.hidden=true;status.hidden=true;notice(storageAvailable?'Datos guardados eliminados de este navegador.':'No se pudo acceder al almacenamiento del navegador.',storageAvailable)});
-      form.addEventListener('submit',async(e)=>{
-        e.preventDefault();
-        if(send.disabled)return;
-        keys.forEach(k=>{const field=form.elements.namedItem(k);field.value=field.value.trim()});
-        if(!form.reportValidity()){notice('Completa correctamente todos los campos y autoriza el envío.');return}
-        if(!FORM_ENDPOINT.startsWith('https://formspree.io/f/')){notice('Envío no disponible: configura un endpoint válido de Formspree en el código.');return}
-        if(!navigator.onLine){notice('Sin conexión. Reintenta cuando recuperes acceso a Internet.');return}
-        send.disabled=true;clear.disabled=true;send.textContent='Enviando...';status.hidden=true;
-        const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
-        try{
-          const payload=Object.fromEntries(keys.map(k=>[k,form.elements.namedItem(k).value.trim()]));
-          payload.consentimiento=true;
-          const resp=await fetch(FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload),signal:controller.signal});
-          if(!resp.ok)throw new Error('HTTP '+resp.status);
-          [...keys,'consentimiento'].forEach(safeRemove);
-          safeSet('converted','yes');safeSet('converted_name',payload.nombre);
-          form.reset();showThanks(payload.nombre);
-        }catch(error){notice(storageAvailable?'No se pudo confirmar el envío. Revisa la conexión antes de reintentar; el borrador se conserva.':'No se pudo confirmar el envío. El borrador permanece en el formulario.')}
-        finally{clearTimeout(timeout);send.disabled=false;clear.disabled=false;send.textContent='Enviar solicitud'}
-      });
-    })();
-  </script>
+  <script src="assets/core.js" defer></script>
   <script src="assets/learning.js" defer></script>
 </body>
 </html>
