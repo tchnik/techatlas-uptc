@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -71,22 +71,24 @@
     @media(max-width:520px){.ta-grid{grid-template-columns:1fr}.ta-nav-inner{display:block;padding:14px 0}.ta-links{margin-top:8px}.ta-section{padding:48px 0}.ta-hero-visual{display:none}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ta-button{transition:none}}
   </style>
+  <link rel="stylesheet" href="assets/enhancements.css">
 </head>
 <body>
+  <a class="ta-skip" href="#contenido">Saltar al contenido</a>
   <div class="ta-progress" role="presentation"></div>
   <header class="ta-nav">
     <nav class="ta-container ta-nav-inner" aria-label="Menú principal">
       <a class="ta-brand" href="#inicio">TechAtlas <span>UPTC</span></a>
-      <div class="ta-links"><a href="#beneficios">Beneficios</a><a href="#explorar">Explorar</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></div>
+      <div class="ta-links"><a href="#beneficios">Beneficios</a><a href="#explorar">Explorar</a><a href="#biblioteca">Biblioteca</a><a href="#practica">Práctica</a><a href="#contacto">Contacto</a><button id="ta-theme" class="ta-theme" type="button" aria-pressed="false">Modo oscuro</button></div>
     </nav>
   </header>
-  <main>
+  <main id="contenido">
     <section class="ta-hero" id="inicio" aria-labelledby="titulo-principal">
       <div class="ta-container ta-hero-grid">
         <div><div class="ta-eyebrow">Prototipo académico · Tecnología educativa</div>
           <h1 id="titulo-principal">Comprende la tecnología, concepto a concepto.</h1>
-          <p>TechAtlas UPTC presenta una propuesta educativa para organizar temas de sistemas informáticos y acompañar el aprendizaje de manera clara, visual y progresiva.</p>
-          <div class="ta-actions"><a class="ta-button" href="#contacto">Quiero conocer el proyecto</a><a class="ta-button ta-button-secondary" style="color:white" href="#explorar">Ver la propuesta</a></div>
+          <p>Explora conceptos de programación, redes y desarrollo de software. Consulta la biblioteca, guarda tus temas favoritos y pon a prueba tus conocimientos con ejercicios interactivos.</p>
+          <div class="ta-actions"><a class="ta-button" href="#biblioteca">Empezar a aprender</a><a class="ta-button ta-button-secondary" style="color:white" href="#explorar">Ver la propuesta</a></div>
         </div>
         <div class="ta-hero-visual" aria-label="Vista conceptual ilustrativa de TechAtlas">
           <div class="ta-device-top"><i></i><i></i><i></i></div><div class="ta-device-title">Tu ruta de aprendizaje</div>
@@ -96,7 +98,7 @@
     </section>
     <section class="ta-section" id="beneficios" aria-labelledby="beneficios-titulo">
       <div class="ta-container"><h2 class="ta-heading" id="beneficios-titulo">Una propuesta enfocada en aprender mejor</h2>
-        <p class="ta-lead">Estos beneficios describen objetivos del prototipo, no funcionalidades verificadas de la APK de referencia.</p>
+        <p class="ta-lead">Recursos de consulta y herramientas interactivas para complementar tu formación en tecnología.</p>
         <div class="ta-grid">
           <article class="ta-card"><div class="ta-number">01 / CLARIDAD</div><h3>Conceptos organizados</h3><p>Información presentada en una estructura que facilite comprender los fundamentos técnicos.</p></article>
           <article class="ta-card"><div class="ta-number">02 / ACCESO</div><h3>Lectura adaptable</h3><p>Diseño de lectura responsiva para pantallas móviles, tabletas y equipos de escritorio.</p></article>
@@ -115,6 +117,33 @@
         <div id="ta-panel-1" class="ta-tab-panel" role="tabpanel" aria-labelledby="ta-tab-1"><h3>Programación y lógica</h3><p>Variables, condiciones, funciones, estructuras de datos y pruebas como fundamentos para construir soluciones.</p></div>
         <div id="ta-panel-2" class="ta-tab-panel" role="tabpanel" aria-labelledby="ta-tab-2" hidden><h3>Redes y buenas prácticas</h3><p>Conceptos de comunicación, protocolos, protección de información y uso responsable de servicios digitales.</p></div>
         <div id="ta-panel-3" class="ta-tab-panel" role="tabpanel" aria-labelledby="ta-tab-3" hidden><h3>Desarrollo de aplicaciones</h3><p>Diseño de interfaz, navegación, almacenamiento y depuración de proyectos orientados a usuarios reales.</p></div>
+      </div>
+    </section>
+    <section class="ta-section" id="biblioteca" aria-labelledby="biblioteca-titulo">
+      <div class="ta-container"><h2 class="ta-heading" id="biblioteca-titulo">Biblioteca de conceptos</h2>
+        <p class="ta-lead">Busca por título, definición o categoría. Marca los conceptos que quieras repasar y conserva tu avance en este navegador.</p>
+        <div class="ta-library-tools">
+          <div class="ta-field"><label for="ta-search">Buscar concepto</label><input id="ta-search" type="search" placeholder="Ej. algoritmo, HTTP, SQL"></div>
+          <div class="ta-field"><label for="ta-category">Categoría</label><select id="ta-category"><option value="all">Todas</option><option value="programacion">Programación</option><option value="redes">Redes</option><option value="datos">Datos</option><option value="web">Desarrollo web</option></select></div>
+          <label class="ta-check"><input type="checkbox" id="ta-only-saved"> Solo favoritos</label>
+        </div>
+        <p id="ta-library-count" class="ta-muted" role="status"></p>
+        <div class="ta-grid" id="ta-library"></div><noscript>Activa JavaScript para consultar la biblioteca interactiva.</noscript>
+      </div>
+    </section>
+    <section class="ta-section ta-feature" id="practica" aria-labelledby="practica-titulo">
+      <div class="ta-container"><h2 class="ta-heading" id="practica-titulo">Practica lo aprendido</h2>
+        <p class="ta-lead">Resuelve cinco preguntas con retroalimentación inmediata. El mejor resultado y los conceptos estudiados se conservan localmente.</p>
+        <div class="ta-practice-grid"><article class="ta-card" id="ta-quiz">
+          <p id="ta-quiz-step" class="ta-muted"></p><h3 id="ta-question" tabindex="-1"></h3>
+          <div id="ta-options" class="ta-options"></div><p id="ta-feedback" role="status"></p>
+          <button class="ta-button" id="ta-next" type="button" disabled>Siguiente</button>
+          <button class="ta-button ta-button-secondary" id="ta-restart" type="button">Reiniciar cuestionario</button>
+        </article><aside class="ta-card" aria-labelledby="ta-progress-title"><h3 id="ta-progress-title">Mi avance</h3>
+          <label for="ta-study-progress">Conceptos estudiados</label><progress id="ta-study-progress" max="12" value="0"></progress>
+          <p id="ta-study-label" class="ta-muted" role="status"></p><p id="ta-best" class="ta-best"></p>
+          <button class="ta-button ta-button-secondary" type="button" id="ta-reset-study">Restablecer avance y favoritos</button>
+        </aside></div>
       </div>
     </section>
     <section class="ta-section" id="testimonios" aria-labelledby="testimonios-titulo">
@@ -151,7 +180,7 @@
       </div>
     </section>
   </main>
-  <footer class="ta-footer"><div class="ta-container"><strong>TechAtlas UPTC · Prototipo académico</strong><p>JHONATAN GIRALDO</p><small>Universidad Pedagógica y Tecnológica de Colombia | Landing page de práctica, no sitio oficial institucional.</small></div></footer>
+  <footer class="ta-footer"><div class="ta-container"><strong>TechAtlas UPTC · Prototipo académico</strong><p>JHONATAN GIRALDO</p><small>Universidad Pedagógica y Tecnológica de Colombia | Landing page de práctica, no sitio oficial institucional.</small><p><a href="https://github.com/tchnik/techatlas-uptc">Código fuente y contacto mediante GitHub</a> · <a href="#inicio">Volver al inicio</a></p></div></footer>
   <script>
     'use strict';
     // Snippet 1: barra de progreso; encapsulación IIFE, sin variables globales.
@@ -200,5 +229,6 @@
       });
     })();
   </script>
+  <script src="assets/learning.js" defer></script>
 </body>
 </html>
